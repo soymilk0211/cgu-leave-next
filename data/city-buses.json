@@ -18,7 +18,7 @@
    "live_url": "https://ebus.gov.taipei/EBus/VsSimpleMap?routeid=0400096700&gb=1",
    "live_checked": "2026-11-21",
    "timetable_status": "operator_labeled",
-   "note": "以下是長庚大學發車時刻（業者公告）",
+   "note": "以下是長庚大學發車時刻（業者公告），請搭跑馬燈標示「往長庚大學」的車。",
    "timetables": [
     {
      "kind": "平日",
