@@ -11,7 +11,7 @@
   }
   const mins = (hhmm) => { const [h, m] = hhmm.split(':'); return h * 60 + +m; };
 
-  // opts.dayKinds: optional {YYYY-MM-DD: 'friday'|'sunday'|'none'} for 連假 days (the data has no holiday calendar).
+  // opts.dayKinds: optional {YYYY-MM-DD: 'friday'|'sunday'|'none'|'unverified'} for 連假 days (the data has no holiday calendar).
   function nextTrips(data, now, origin, dest, opts) {
     const t = taipei(now);
     const base = { date: t.date, limit: 3, caveat: data.caveat.zh, breakNote: data.day_rules.break };
@@ -22,6 +22,7 @@
     const kind = ((opts && opts.dayKinds) || {})[t.date];
     if (ov) { pool = ov.trips; note = '今日為運動會特別班表（僅 ' + ov.valid_on + ' 適用）。'; }
     else if (kind === 'none') return { ...base, status: 'no_service' };
+    else if (kind === 'unverified') return { ...base, status: 'unverified' };
     else {
       const sched = kind === 'sunday' || (!kind && t.dow === 0) ? ['sun_holiday']
         : kind === 'friday' || (!kind && t.dow === 5) ? ['mon_fri', 'friday_preholiday_extra']

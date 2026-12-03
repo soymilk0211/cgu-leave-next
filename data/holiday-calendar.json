@@ -1,0 +1,78 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-24",
+   "kind": "friday",
+   "reason": "行憲紀念日連假前一日",
+   "source_url": "https://www.cgu.edu.tw/generalaffairs/Contents?nodeId=12887",
+   "checked": "2026-12-02"
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "none",
+   "reason": "行憲紀念日",
+   "source_url": "https://www.cgu.edu.tw/generalaffairs/Contents?nodeId=12887",
+   "checked": "2026-12-02"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "none",
+   "reason": "連假中",
+   "source_url": "https://www.cgu.edu.tw/generalaffairs/Contents?nodeId=12887",
+   "checked": "2026-12-02"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "sunday",
+   "reason": "連假最後一日",
+   "source_url": "https://www.cgu.edu.tw/generalaffairs/Contents?nodeId=12887",
+   "checked": "2026-12-02"
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "friday",
+   "reason": "元旦連假前一日",
+   "source_url": "https://www.cgu.edu.tw/generalaffairs/Contents?nodeId=12887",
+   "checked": "2026-12-02"
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "none",
+   "reason": "開國紀念日",
+   "source_url": "https://www.cgu.edu.tw/generalaffairs/Contents?nodeId=12887",
+   "checked": "2026-12-02"
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "none",
+   "reason": "連假中",
+   "source_url": "https://www.cgu.edu.tw/generalaffairs/Contents?nodeId=12887",
+   "checked": "2026-12-02"
+  },
+  {
+   "date": "2027-01-03",
+   "kind": "sunday",
+   "reason": "連假最後一日",
+   "source_url": "https://www.cgu.edu.tw/generalaffairs/Contents?nodeId=12887",
+   "checked": "2026-12-02"
+  }
+ ],
+ "ranges": [
+  {
+   "from": "2027-02-03",
+   "to": "2027-02-10",
+   "kind": "unverified",
+   "reason": "春節；學校另發公告，去年日期不同",
+   "source_url": "https://www.cgu.edu.tw/studentaffairs/Subject/Detail/75243",
+   "checked": "2026-12-02"
+  },
+  {
+   "from": "2027-01-11",
+   "to": null,
+   "kind": "notice",
+   "text": "寒假期間家豪班次未經學校公告確認",
+   "source_url": "https://www.cgu.edu.tw/generalaffairs/Contents?nodeId=12887",
+   "checked": "2026-12-02"
+  }
+ ]
+}
