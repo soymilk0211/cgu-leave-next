@@ -8,11 +8,17 @@
   catch (e) { box.textContent = '無法載入時刻表資料（請透過網頁伺服器開啟，不要直接開檔）。'; return; }
   $('checked').textContent = data.last_checked;
 
+  let cal;
+  try { cal = await (await fetch('data/holiday-calendar.json')).json(); } catch (e) { cal = null; }
   function render(now) {
-    const r = NextTrips.nextTrips(data, now, $('origin').value, $('dest').value);
-    const msg = { no_route: '此出發點／目的地組合沒有家豪班次（家豪只往返 A7 站與校區）。', no_service: '今日無家豪班次', no_saturday: r.message }[r.status];
+    const today = NextTrips.taipei(now).date;
+    const h = cal ? Holiday.lookup(cal, today) : { kind: null, notice: null };
+    $('holiday-stale').hidden = !(cal && Holiday.stale(cal, today));
+    const r = NextTrips.nextTrips(data, now, $('origin').value, $('dest').value, h.kind ? { dayKinds: { [today]: h.kind } } : undefined);
+    const msg = { no_route: '此出發點／目的地組合沒有家豪班次（家豪只往返 A7 站與校區）。', no_service: '今天連假停駛，可搭 967／603／202', unverified: '春節班次以學校公告為準', no_saturday: r.message }[r.status];
     box.replaceChildren();
     const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; box.append(e); return e; };
+    if (h.notice) add('p', h.notice, 'caveat');
     if (msg) add('p', msg);
     else {
       if (r.note) add('p', r.note, 'muted');
