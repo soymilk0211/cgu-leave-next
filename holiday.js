@@ -13,6 +13,10 @@
     const last = cal.rows.map((r) => r.date).sort().pop();
     return Date.parse(date) - Date.parse(last) > 7 * DAY;
   }
-  const api = { lookup, stale };
+  // breakNote shows from 14 days before a break-notice range starts, and during it.
+  function breakSoon(cal, date) {
+    return cal.ranges.some((g) => g.kind === 'notice' && date >= new Date(Date.parse(g.from) - 14 * DAY).toISOString().slice(0, 10) && (!g.to || date <= g.to));
+  }
+  const api = { lookup, stale, breakSoon };
   if (typeof module !== 'undefined') module.exports = api; else root.Holiday = api;
 })(typeof window !== 'undefined' ? window : globalThis);

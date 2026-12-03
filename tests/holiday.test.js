@@ -35,3 +35,8 @@ test('stale only >7 days after last dated row', () => {
   assert.strictEqual(Holiday.stale(cal, '2027-01-10'), false);
   assert.strictEqual(Holiday.stale(cal, '2027-01-11'), true);
 });
+test('breakNote only within 14 days before / during break', () => {
+  assert.strictEqual(Holiday.breakSoon(cal, '2026-12-04'), false);
+  assert.strictEqual(Holiday.breakSoon(cal, '2027-01-05'), true);
+  assert.strictEqual(Holiday.breakSoon(cal, '2027-01-12'), true);
+});
