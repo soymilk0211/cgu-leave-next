@@ -33,7 +33,7 @@
       }
       if (r.noMore) add('p', r.trips.length ? '今日沒有更多班次了。' : '今日已無後續家豪班次。');
     }
-    add('p', r.breakNote, 'muted');
+    if (cal && Holiday.breakSoon(cal, today)) add('p', r.breakNote, 'muted');
     add('p', r.caveat, 'caveat');
     add('p', '候車亭／明德樓的時間取自官方時刻表欄位，表上未註明是到達或發車時間。', 'muted');
   }

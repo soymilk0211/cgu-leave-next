@@ -18,7 +18,7 @@
    "live_url": "https://ebus.gov.taipei/EBus/VsSimpleMap?routeid=0400096700&gb=1",
    "live_checked": "2026-11-21",
    "timetable_status": "operator_labeled",
-   "note": "業者三重客運官方 PDF 標示為「長庚大學發車」（與 ebus.gov.taipei 體育大學行政教學大樓班表逐筆相同）。這是發車時刻，不是候車亭到站時刻；站間行車分鐘數查不到（未驗證），本頁不加減分鐘。須搭跑馬燈標示「往長庚大學」的車。",
+   "note": "以下是長庚大學發車時刻（業者公告）",
    "timetables": [
     {
      "kind": "平日",
